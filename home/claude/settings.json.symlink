@@ -1,0 +1,10 @@
+{
+  "model": "haiku",
+  "theme": "auto",
+  "tui": "fullscreen",
+  "includeCoAuthoredBy": false,
+  "attribution": {
+    "commit": "",
+    "commitTrailers": false
+  }
+}
