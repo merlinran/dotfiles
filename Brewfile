@@ -69,7 +69,7 @@ if OS.mac?
   cask 'chatgpt'
   cask 'dash'
   # cask 'dbeaver-community'
-  # cask 'ghostty'
+  cask 'ghostty'
   # cask 'google-chrome'
   # cask 'kdiff3' 
   cask 'keepassxc'
