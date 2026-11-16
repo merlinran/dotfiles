@@ -44,7 +44,7 @@
   "extensionChangelogVersions": {
     "{\"source\":\"git:github.com/merlinran/pi-superagents\",\"scope\":\"user\"}": "1.14.1",
     "{\"source\":\"npm:@hk_net/pi-timestamp\",\"scope\":\"user\"}": "0.1.14",
-    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.47.0",
-    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.88.0"
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.88.1"
   }
 }

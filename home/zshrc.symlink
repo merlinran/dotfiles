@@ -82,7 +82,7 @@ elif [[ -x /home/linuxbrew/.linuxbrew/bin/brew ]]; then
   eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 fi
 
-eval "$(direnv hook zsh)"
+# eval "$(direnv hook zsh)"
 
 # inject custom CA certs to python environment
 # export CERT_PATH=$(python3 -c "import certifi; print(certifi.where())")

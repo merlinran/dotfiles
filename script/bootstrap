@@ -182,6 +182,30 @@ link_file () {
   fi
 }
 
+# Link a home/ source whose real file name matters to the program that reads it.
+#
+# The `.symlink` suffix is only a marker meaning "this is a link source"; within
+# home/ the path mapping already says that. Some readers resolve symlinks to
+# their realpath and then reject the suffix -- notably Node, so a Pi extension
+# checked in as `router.ts.symlink` fails to load with
+# "Unknown file extension .symlink" and the extension is silently absent.
+link_plain_home_file () {
+  local src="$1"
+  local home_rel="${src#"$DOTFILES_ROOT"/home/}"
+  local top="${home_rel%%/*}"
+  local rest=
+
+  if [[ "$home_rel" == */* ]]
+  then
+    rest="/${home_rel#*/}"
+  fi
+
+  local dst="$HOME/.${top}${rest}"
+
+  mkdir -p "$(dirname "$dst")"
+  link_file "$src" "$dst"
+}
+
 install_dotfiles () {
   info 'installing dotfiles'
 
@@ -210,6 +234,17 @@ install_dotfiles () {
     fi
 
     link_file "$src" "$dst"
+  done
+
+  # Suffix-less sources, home/ only: outside home/ the mapping below the else
+  # branch strips the last extension (zsh/config.zsh -> ~/.config, bin/dot ->
+  # ~/.dot), so those must keep declaring .symlink. Directories are excluded --
+  # they never ended in .symlink before, and linking one over a live directory
+  # (~/.config) would replace it. *.example stays out: bootstrap generates
+  # gitconfig.local.symlink.example as a template for the first run only.
+  for src in $(find -H "$DOTFILES_ROOT/home" \( -type f -o -type l \) -not -name '*.symlink' -not -name '*.example')
+  do
+    link_plain_home_file "$src"
   done
 }
 
