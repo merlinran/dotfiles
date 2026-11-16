@@ -97,9 +97,14 @@ defaults write com.apple.dock tilesize -int 86
 # No "recent applications" section. Apple ships this enabled, and it keeps
 # repopulating the Dock with whatever was last opened -- which quietly undoes
 # the point of arranging the Dock by hand. See macos/dock.txt.
-# captured: defaults read com.apple.dock show-recents  ->  absent (so: enabled)
+#
+# INFERRED, not captured: `defaults read com.apple.dock show-recents` returns
+# nothing here, i.e. Apple's default, which is *enabled*. So this line changes
+# behaviour you never explicitly set, on the grounds that a curated Dock and a
+# self-refilling recents section cannot coexist. If you actually want recents
+# back, this is the line to delete.
+# inferred from: defaults read com.apple.dock show-recents  ->  absent (enabled)
 defaults write com.apple.dock show-recents -bool false
-defaults write com.apple.dock recent-apps -array
 
 # Tap to click on the trackpad.
 # captured: defaults read com.apple.AppleMultitouchTrackpad Clicking  ->  1
@@ -108,7 +113,6 @@ defaults write com.apple.dock recent-apps -array
 # for the built-in trackpad on Apple Silicon. Check System Settings ->
 # Keyboard -> Mouse/Trackpad rather than trusting this line.
 defaults write com.apple.AppleMultitouchTrackpad Clicking -bool true
-defaults write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 
 # Hot corner: bottom-left starts the screen saver (already asserted above).
 # Bottom-right is set to 14 on this machine, and 14 is outside the documented
