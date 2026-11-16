@@ -136,6 +136,44 @@ To switch between work and personal setups:
 2. The marked sections will be updated with new values
 3. Your manual additions outside the markers remain intact
 
+## macos preferences
+
+UI and system tweaks live in `macos/`, applied by `macos/set-defaults.sh` (which
+`bin/dot` runs on every invocation).
+
+- **`macos/set-defaults.sh`** -- preference keys, written by hand. Each captured
+  line records the `defaults read` that produced it, so refreshing the set after
+  changing a setting is copy-paste rather than re-derivation.
+- **`macos/dock.txt`** -- the Dock arrangement, one application name per line,
+  in order. Apple's seeded defaults (Mail, Messages, Maps, Photos, App Store,
+  and the rest) are left out on purpose, which is what removes them.
+- **`macos/set-dock.sh`** -- applies `dock.txt`.
+- **`macos/prefs/`** -- values too structured for a `defaults write` line, kept
+  as plists and applied with `defaults import`.
+
+`set-dock.sh` **runs once per machine**. Rewriting the Dock wholesale would
+erase hand-made edits, so a marker key records that the arrangement has already
+been applied and later runs do nothing:
+
+```sh
+macos/set-dock.sh -n          # dry run: what resolves, what is skipped
+macos/set-dock.sh -f          # force, ignoring the marker
+defaults write com.dotfiles.dock arranged -bool false   # re-arm for next run
+```
+
+Applications that are not installed are skipped with a message, so a machine
+with a different app set still gets everything it can. An untouched copy of the
+Dock is saved to `~/Library/Preferences/com.apple.dock.plist.pre-dotfiles` on
+first apply.
+
+Not everything can be moved this way, and the script says so rather than
+pretending: TCC permissions (Accessibility, Screen Recording, Full Disk
+Access), Control Center tile layout, login items, wallpaper and display layout,
+per-app window positions, and any Dock entry that is a Safari "Add to Dock" web
+app. `~/Library/Preferences` holds 600+ plists; only the handful of keys this
+machine actually deviates on are captured, because a wholesale dump is mostly
+system noise and would carry app session state into git.
+
 ## bugs
 
 I want this to work for everyone; that means when you clone it down it should

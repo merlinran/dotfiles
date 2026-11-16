@@ -1,0 +1,27 @@
+# The macOS Dock arrangement, in left-to-right order.
+#
+# One application name per line (the .app basename, spaces allowed). Blank
+# lines and lines starting with # are ignored.
+#
+# `macos/set-dock.sh` resolves each name against a fixed list of application
+# directories and skips any that are not installed, so this file is safe to
+# apply to a machine where some of these apps do not exist (yet).
+#
+# Deliberately excludes the Apple
+# defaults that a fresh install seeds into the Dock -- Mail, Messages, Maps,
+# Photos, Calendar, Contacts, Notes, Reminders, Freeform, Music, TV, App
+# Store -- keeping only the Apple apps below that were chosen by hand.
+
+Safari
+ego lite
+Ghostty
+System Settings
+MacPass
+
+Preview
+ChatGPT
+Raft Desktop
+Activity Monitor
+TextEdit
+Dictionary
+Claude
