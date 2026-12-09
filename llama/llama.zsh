@@ -5,7 +5,7 @@
 export LLAMA_HOST="127.0.0.1"
 export LLAMA_PORT="8080"
 export LLAMA_BASE_URL="http://${LLAMA_HOST}:${LLAMA_PORT}"
-export LLAMA_MODEL_ID="qwen3.6-35b-a3b"
+export LLAMA_MODEL_ID="qwen4-35b-a3b"
 export LLAMA_MODELS_DIR="$HOME/models"
 export LLAMA_STATE_DIR="$HOME/.local/state/llama"
 export LLAMA_SLOT_DIR="$LLAMA_STATE_DIR/slots"

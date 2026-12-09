@@ -11,9 +11,9 @@
     "npm:pi-subagents"
   ],
   "defaultProvider": "llama-local",
-  "defaultModel": "llama-local/qwen3.6-35b-a3b",
+  "defaultModel": "llama-local/qwen4-35b-a3b",
   "enabledModels": [
-    "llama-local/qwen3.6-35b-a3b",
+    "llama-local/qwen4-35b-a3b",
     "qwen-pro/qwen3.8-flash",
     "qwen-pro/qwen3.8-max",
     "qwen-pro/qwen4-max-preview",
@@ -24,6 +24,9 @@
     "router/auto"
   ],
   "defaultThinkingLevel": "low",
+  "modelThinkingLevels": {
+    "llama-local/qwen4-35b-a3b": "off"
+  },
   "hideThinkingBlock": false,
   "retry": {
     "provider": {

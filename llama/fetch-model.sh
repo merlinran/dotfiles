@@ -16,19 +16,31 @@
 
 set -e
 
-MODEL_DIR="${MODEL_DIR:-$HOME/models/Qwen3.6-35B-A3B-MTP}"
-MODEL_FILE="${MODEL_FILE:-Qwen3.6-35B-A3B-UD-Q5_K_XL.gguf}"
-REPO="${REPO:-unsloth/Qwen3.6-35B-A3B-MTP-GGUF}"
+MODEL_DIR="${MODEL_DIR:-$HOME/models/Qwen4-35B-A3B}"
+REPO="${REPO:-unsloth/Qwen4-35B-A3B-GGUF}"
+# Qwen4 ships as two split GGUF shards; llama-server gets shard 1 via -m and
+# resolves shard 2 itself. MODEL_FILE overrides this to a single file.
+MODEL_FILES=("${MODEL_FILES:-@}" )
+if [ -n "${MODEL_FILE:-}" ]; then
+  MODEL_FILES=("$MODEL_FILE")
+else
+  MODEL_FILES=(
+    UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf
+    UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf
+  )
+fi
 MIRROR="${MIRROR:-https://www.modelscope.cn/models}"
-URL="$MIRROR/$REPO/resolve/master/$MODEL_FILE"
 
 mkdir -p "$MODEL_DIR"
+
+for MODEL_FILE in "${MODEL_FILES[@]}"; do
+URL="$MIRROR/$REPO/resolve/master/$MODEL_FILE"
 
 # A completed file has no .aria2 control file alongside it.
 if [ -f "$MODEL_DIR/$MODEL_FILE" ] && [ ! -f "$MODEL_DIR/$MODEL_FILE.aria2" ]; then
   echo "fetch-model: already present, nothing to do"
   echo "fetch-model:   $MODEL_DIR/$MODEL_FILE"
-  exit 0
+  continue
 fi
 
 echo "fetch-model: $MODEL_FILE"
@@ -42,5 +54,7 @@ env -u all_proxy -u ALL_PROXY -u http_proxy -u HTTP_PROXY -u https_proxy -u HTTP
     --console-log-level=warn \
     --auto-file-renaming=false \
     -d "$MODEL_DIR" -o "$MODEL_FILE" "$URL"
+
+done
 
 echo "fetch-model: done"

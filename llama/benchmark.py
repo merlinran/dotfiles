@@ -98,7 +98,7 @@ def report(label, data, wall):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="http://127.0.0.1:8080")
-    ap.add_argument("--model", default="qwen3.6-35b-a3b")
+    ap.add_argument("--model", default="qwen4-35b-a3b")
     ap.add_argument("--tokens", type=int, default=8000,
                     help="approximate prompt size (~4 chars/token)")
     ap.add_argument("--max-tokens", type=int, default=128)

@@ -24,12 +24,20 @@
         <string>--model</string>
         <string>__MODEL__</string>
         <string>--alias</string>
-        <string>qwen3.6-35b-a3b</string>
+        <string>qwen4-35b-a3b</string>
 
         <!-- Apple Silicon: offload every layer, keep flash attention on -->
         <string>--n-gpu-layers</string>
         <string>999</string>
         <string>--flash-attn</string>
+        <string>on</string>
+
+        <!-- Qwen4 carries a ~20B per-layer n-gram (PLE) embedding table.
+             Keeping it on CPU (unified memory, read-mostly) instead of the
+             wired GPU pool saves ~11 GB of wired memory. -->
+        <string>--override-tensor</string>
+        <string>per_layer_token_embd=CPU</string>
+        <string>--lazy-mode</string>
         <string>on</string>
 
         <!-- Two inference slots for the two local-model Raft agents. Raft's
@@ -73,7 +81,7 @@
         <string>--spec-type</string>
         <string>draft-mtp</string>
         <string>--spec-draft-n-max</string>
-        <string>2</string>
+        <string>4</string>
 
         <!-- Slot KV save/restore (llama-save/llama-restore). State lives under
              ~/.local/state/llama/slots and is not part of the model. -->

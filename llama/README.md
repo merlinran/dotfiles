@@ -1,5 +1,28 @@
 # llama
 
+> **2026-12-09 model swap complete**: Qwen3.6-35B-A3B (Q5_K_XL) →
+> Qwen4-35B-A3B (UD-Q4_K_XL, unsloth/Qwen4-35B-A3B-GGUF, 36.2 GB in two
+> shards under `UD-Q4_K_XL/`), llama.cpp 0.5.0 → 1.1.1 (first release with
+> `qwen4` support, PR #33626). Q5 was skipped: the PLE n-gram table pushes
+> Q5_K_XL to ~43 GB, over the ~48 GB budget with KV. The plist adds
+> `--override-tensor per_layer_token_embd=CPU --lazy-mode on` to keep the
+> ~11 GB PLE table out of wired GPU memory. Model id is now `qwen4-35b-a3b`.
+>
+> First measurements (31K benchmark, thinking off): cold prefill 513 tok/s
+> (Qwen3.6 was 581), TTFT 60.4s, decode 47.7 tok/s, MTP acceptance 69% —
+> comparable to Qwen3.6; warm turn 0.5s with 31,019 tokens reused. Server
+> resident ~27 GB, system wired ~35 GB, 22% free. The detailed numbers below
+> are from Qwen3.6 and still need a full re-measurement pass.
+>
+> **2026-12-09 tuning**: `--spec-draft-n-max` swept 2→4 on the counting
+> benchmark (250 tokens, thinking off, single stream). Draft 2: 66.8 tok/s.
+> Draft 3: 77.8–83.2 tok/s (acceptance 98%, mean accepted len 3.95).
+> Draft 4: 80.9 tok/s (acceptance 94.7%, mean 4.79) — kept. `--ubatch-size`
+> 1024 measured 529 vs 513 tok/s cold prefill (single runs, within noise)
+> while doubling compute buffers, so 512 stays. Qwen3.6 used draft 2 and
+> ~72-80% acceptance; Qwen4 tolerates longer drafts much better. Net:
+> decode +21% over the initial Qwen4 config.
+
 Headless local LLM inference for Pi and other OpenAI-compatible clients, served
 by [llama.cpp](https://github.com/ggml-org/llama.cpp) on Apple Silicon.
 
