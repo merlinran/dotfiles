@@ -40,8 +40,8 @@
           }
         },
         {
-          "id": "qwen4-max-preview",
-          "name": "Qwen4 Max Preview",
+          "id": "qwen4-max",
+          "name": "Qwen4 Max",
           "input": ["text"],
           "reasoning": true,
           "contextWindow": 1000000,

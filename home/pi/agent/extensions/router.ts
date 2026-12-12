@@ -2,8 +2,7 @@
  * GLM / Qwen smart router (DeepSeek last-resort)
  *
  * Preferred primary by time of day: GLM during 00:00–14:00 UTC
- * (08:00–22:00 UTC+8); Qwen4 Max Preview (qwen-pro/qwen4-max-preview) at
- * all other times.
+ * (08:00–22:00 UTC+8); Qwen Pro (deepseek-v4.1-flash) at all other times.
  *
  * The time window shapes placement only where the prompt cache is
  * cold anyway: session start, compaction, and post-failover re-picks.
@@ -45,8 +44,7 @@ import type {
 } from "@earendil-works/pi-coding-agent";
 
 const GLM  = { provider: "zai" as const, id: "glm-5.3-flash" as const };
-// previous: const QWEN = { provider: "qwen-pro" as const, id: "deepseek-v4.1-flash-1017" as const };
-const QWEN = { provider: "qwen-pro" as const, id: "qwen4-max-preview" as const };
+const QWEN = { provider: "qwen-pro" as const, id: "deepseek-v4.1-flash-1017" as const };
 const DS   = { provider: "deepseek" as const, id: "deepseek-flash" as const };
 
 type Which = "glm" | "qwen" | "ds";
@@ -435,11 +433,9 @@ export default function (pi: ExtensionAPI) {
 		name: "GLM / Qwen Pro time-windowed router (DS only if both limited)",
 		thinkingLevels: ["low", "medium", "high", "xhigh"],
 		// Floor of the routed candidates: GLM/Qwen/DeepSeek are all ~1M context
-		// (measured on the endpoint: qwen4-max-preview accepts input up to
-		// 983,616 tokens). Output caps differ: qwen4-max-preview 65,536,
-		// GLM-5.3 131,072, DeepSeek 384,000 — so Qwen is the binding floor.
-		// These two fields are only pi's display/compaction guess until the
-		// first routed response; per-request limits come from the physical model.
+		// Floor of the routed candidates: GLM/Qwen/DeepSeek are all 1M context,
+		// Qwen (qwen4-max) caps output at 65,536, GLM-5.3 at 131,072,
+		// DeepSeek at 384,000 — so Qwen is the binding floor.
 		contextWindow: 1_000_000,
 		maxTokens: 65_536,
 

@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.5.2",
+  "lastChangelogVersion": "1.8.0",
   "theme": "dark",
   "extensions": [
     "-builtin:llama.cpp"
@@ -16,7 +16,7 @@
     "llama-local/qwen4-35b-a3b",
     "qwen-pro/qwen3.8-flash",
     "qwen-pro/qwen3.8-max",
-    "qwen-pro/qwen4-max-preview",
+    "qwen-pro/qwen4-max",
     "qwen-pro/deepseek-v4.1-flash-1017",
     "deepseek/deepseek-flash",
     "zai/glm-5.3",
@@ -46,8 +46,8 @@
   },
   "extensionChangelogVersions": {
     "{\"source\":\"git:github.com/merlinran/pi-superagents\",\"scope\":\"user\"}": "1.14.1",
-    "{\"source\":\"npm:@hk_net/pi-timestamp\",\"scope\":\"user\"}": "0.1.14",
+    "{\"source\":\"npm:@hk_net/pi-timestamp\",\"scope\":\"user\"}": "0.1.15",
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
-    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.88.1"
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0"
   }
 }
